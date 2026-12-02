@@ -1,3 +1,5 @@
 build/
 out/
 /tmp/
+usage.jsonl
+bundle.tar.gz
