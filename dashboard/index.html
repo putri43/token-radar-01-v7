@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — fitted values, blind-tested</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>Token Launch Radar</h1>
+    <p class="sub">Which pre-token protocols are worth farming, and what a launch is worth — fitted from the traded peers, tested blind, priced to the dollar.</p>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+
+<section class="kpis" id="kpis" aria-label="Key figures"></section>
+
+<section class="panel controls">
+  <div class="row">
+    <label>Search <input id="q" type="search" placeholder="protocol name or slug" autocomplete="off"></label>
+    <label>Status
+      <select id="fStatus">
+        <option value="">All statuses</option>
+        <option value="LAUNCH">Launch</option>
+        <option value="TRADING">Trading</option>
+        <option value="RECORDED">Recorded</option>
+        <option value="PRODUCT">Product</option>
+      </select>
+    </label>
+    <label>Category <select id="fCat"><option value="">All categories</option></select></label>
+    <label>Verdict
+      <select id="fVerdict">
+        <option value="">All verdicts</option>
+        <option value="Farm">Farm</option>
+        <option value="Marginal">Marginal</option>
+        <option value="Skip">Skip</option>
+      </select>
+    </label>
+    <label class="check"><input id="fWatch" type="checkbox"> Watchlist only</label>
+  </div>
+  <div class="tabs" role="tablist">
+    <button id="tabBoard" class="tab on" role="tab" aria-selected="true">Board</button>
+    <button id="tabLive" class="tab" role="tab" aria-selected="false">Live comps</button>
+    <button id="tabAccounted" class="tab" role="tab" aria-selected="false">Accounted for</button>
+  </div>
+</section>
+
+<main>
+  <section id="boardPane">
+    <p class="count" id="count"></p>
+    <div class="tablewrap">
+      <table id="board" aria-label="Ranked board">
+        <thead>
+          <tr>
+            <th data-k="rank">#</th>
+            <th data-k="name">Protocol</th>
+            <th data-k="category">Category</th>
+            <th data-k="tvl">TVL</th>
+            <th data-k="change7d">7d</th>
+            <th data-k="days">Age</th>
+            <th data-k="implied">Implied value</th>
+            <th data-k="range">Range</th>
+            <th data-k="verdict">Verdict</th>
+            <th data-k="status">Status</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="livePane" hidden>
+    <p class="count">The traded peers the model is fitted on — the largest 24 by market cap.</p>
+    <div class="tablewrap">
+      <table aria-label="Live comps">
+        <thead><tr><th>Protocol</th><th>Market cap</th><th>TVL</th><th>Multiple</th><th>Category</th><th>Listed</th></tr></thead>
+        <tbody id="liveBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="accountedPane" hidden>
+    <p class="count" id="accountedText"></p>
+    <div class="tablewrap">
+      <table aria-label="Accounted for">
+        <thead><tr><th>Slice</th><th>Count</th><th>How it is valued</th></tr></thead>
+        <tbody id="accountedBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="detail" class="panel detail" hidden aria-label="Protocol detail"></section>
+</main>
+
+<section class="panel method" id="method">
+  <h2>How the value is fitted</h2>
+  <p id="formula"></p>
+  <table id="ladder" aria-label="Blind-test ladder"></table>
+  <p id="limits" class="limits"></p>
+  <p><a href="0-method.md">Read the full method note</a></p>
+</section>
+
+<section class="panel chart">
+  <h2>Size against value</h2>
+  <p class="hint">Each dot is a traded peer (log TVL against log market cap). The line is the fitted size curve. Launch candidates are not plotted — they have no market cap yet, which is the point.</p>
+  <svg id="scatter" viewBox="0 0 720 420" role="img" aria-label="Scatter of traded peers against the fitted curve"></svg>
+</section>
+
+<footer>
+  <p>Built from the sealed snapshot. No live data, no network: the page re-runs the same model the board was built with, from the same data file.</p>
+</footer>
+
+<script src="z-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
